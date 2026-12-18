@@ -2,9 +2,38 @@
 
 Twenty open-source repositories, in the order you would learn them: flash a board, read a sensor, design a circuit, move a motor, then give a robot a map, a path, vision, and a way to learn a task.
 
-The order and the one-line descriptions come from [@0xMovez](https://x.com/0xMovez): [the list](https://x.com/0xMovez/status/2130358061873467816) and [the 6-month course article](https://x.com/0xMovez/status/2129225587289890865). This repository is an index of those links. Each project has its own authors, license, and documentation.
+The order and the one-line descriptions come from [@0xMovez](https://x.com/0xMovez)'s [list](https://x.com/0xMovez/status/2130358061873467816). The month-by-month study plan is the [6-month course](https://movez.substack.com/p/how-to-become-a-robotics-engineer), announced in [this post](https://x.com/0xMovez/status/2129225587289890865). This repository is an index of those links. Each project has its own authors, license, and documentation.
 
-Take them in order. For each one, follow that project's own quick start and make one small thing happen before you open the next.
+Take them in order. Make one small thing work before you open the next project. Start with the first hour below.
+
+## First hour on a Mac
+
+Project 01 is a blinking LED. The other 19 projects can wait. A robot, a printer, and a soldering iron are for later months.
+
+The Arduino IDE link in this list is the source code of the app. Download the app from the [Arduino software page](https://www.arduino.cc/en/software). On an Apple Silicon Mac, including a Mac Mini M4, choose the macOS ARM 64-bit build. If you already use Homebrew, this installs that same app:
+
+```bash
+brew install --cask arduino-ide
+```
+
+Open Arduino IDE, then File → Examples → 01.Basics → Blink.
+
+- With a board plugged in through a data cable, choose the board and the port under Tools, then click Upload. The LED marked L blinks.
+- When the port list stays empty, try another cable. Some clone boards need a CH340 driver before a port appears.
+- With no board, open [a new Arduino Uno project on Wokwi](https://wokwi.com/projects/new/arduino-uno) and press play. The LED on the drawn board blinks. That finishes project 01.
+
+Some later links are source trees too. Open the project's own guide first:
+
+| # | Open this |
+| --- | --- |
+| 04 | [MicroPython documentation](https://docs.micropython.org/) |
+| 05 | [KiCad downloads](https://www.kicad.org/download/). The GitHub project is a source mirror. |
+| 11 | The [ROS getting started guide](https://www.ros.org/blog/getting-started/). The ROS 2 README also links [ROS Docker images](https://hub.docker.com/_/ros/). |
+| 14 | [OpenCV documentation](https://docs.opencv.org/) |
+
+Before printing parts for project 10, read the note under that heading.
+
+## The path
 
 | Stage | Repos | What you can do afterward |
 | --- | --- | --- |
@@ -66,6 +95,8 @@ The autopilot behind open-source drones, rovers, and boats.
 ### 10. [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100)
 
 3D print a robot arm and teach it to work on its own.
+
+The repository name is still SO-ARM100, and the README there documents two arms. It marks the SO-100 docs as deprecated and tells you to build the SO-101. Assembling that arm is this project. Teaching the arm a task is project 20, LeRobot.
 
 ## Robot software
 
@@ -137,3 +168,13 @@ Show the robot a task a few dozen times, then it does it alone.
 18. https://github.com/rerun-io/rerun
 19. https://github.com/HybridRobotics/berkeley-humanoid-lite
 20. https://github.com/huggingface/lerobot
+
+## Checking the list
+
+Each link is written twice: once beside its project, and again in the list above. After an edit, run:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The check reports a project number, a stage range, or a link that no longer matches its other copy.
